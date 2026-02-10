@@ -30,12 +30,17 @@
     <!-- Affichage du tableau complet des pays -->
     <h3>Tableau complet des pays</h3>
     <table border="2">
-        <tr><th>Nom</th><th>Capitale</th><th>Code</th></tr>
+        <tr><th>Nom</th><th>Capitale</th><th>Code</th><th>Code</th></tr>
         <?php foreach ($data as $c): ?>
             <tr>
                 <td><?= htmlspecialchars($c["CountryName"]) ?></td>
                 <td><?= htmlspecialchars($c["CapitalName"]) ?></td>
                 <td><?= htmlspecialchars($c["CountryCode"]) ?></td>
+                <td>
+                    <img 
+                        src="https://flagsapi.com/<?= htmlspecialchars($c['CountryCode']) ?>/flat/32.png"
+                        alt="Drapeau <?= htmlspecialchars($c['CountryName']) ?>">
+                </td>
             </tr>
         <?php endforeach; ?>
     </table>
